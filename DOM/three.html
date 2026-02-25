@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Class</h1>
+    <ul>
+      <li>Aatish</li>
+    </ul>
+
+    <input placeholder="Enter student naam" />
+    <button>Print</button>
+  </body>
+
+  <script>
+    const btn = document.querySelector("button");
+    const input = document.querySelector("input");
+    console.log(input);
+    function print(name) {
+      const li = document.createElement("li");
+      console.log(li);
+      li.textContent = name;
+      document.querySelector("ul").append(li);
+    }
+
+    btn.addEventListener("click", () => {
+      print(input.value);
+      input.value = "";
+    });
+  </script>
+</html>

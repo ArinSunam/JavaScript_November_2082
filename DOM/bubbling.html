@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buubling | Capturing</title>
+  </head>
+  <body>
+    <div
+      id="parent"
+      style="background-color: green; padding: 20px; color: white"
+    >
+      Parent
+
+      <div
+        id="child"
+        style="background-color: papayawhip; padding: 20px; color: black"
+      >
+        Child
+      </div>
+    </div>
+  </body>
+
+  <script>
+    const parent = document.querySelector("#parent");
+    const child = document.querySelector("#child");
+
+    parent.addEventListener("click", () => {
+      console.log("Parent clicked (event bubbling)");
+    });
+
+    // parent.addEventListener(
+    //   "click",
+    //   () => {
+    //     console.log("Parent clicked (event capturing)");
+    //   },
+    //   true
+    // );
+    child.addEventListener("click", (e) => {
+      e.stopPropagation();
+      console.log("Child clicked");
+    });
+  </script>
+</html>
